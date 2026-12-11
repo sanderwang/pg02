@@ -69,28 +69,6 @@ server:
     - name: kubenuts-internal
       namespace: kubenuts
       sectionName: https
-  ingress:
-    enabled: false
-    annotations:
-      nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
-    ingressClassName: nginx-internal
-    tls: false
-    extraTls:
-    - hosts:
-      - "argocd.pg02.narvar.qa"
-      secretName: "pg02-wildcard-cert"
-  ingressGrpc:
-    enabled: false
-    annotations:
-      nginx.ingress.kubernetes.io/backend-protocol: GRPC
-      nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
-    ingressClassName: nginx-internal
-    hostname: "argocd-grpc.pg02.narvar.qa"
-    tls: false
-    extraTls:
-    - hosts:
-      - "argocd-grpc.pg02.narvar.qa"
-      secretName: "pg02-wildcard-cert"
   metrics:
     enabled: true
     serviceMonitor:

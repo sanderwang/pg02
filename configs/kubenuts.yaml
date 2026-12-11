@@ -11,7 +11,7 @@ properties:
   internalGateway:
     # -- Override the GatewayClass name. Defaults to alb (EKS), gke-l7-rilb (GKE).
     gatewayClassName: ""
-    # -- Enable the HTTP redirect route on the internal gateway
+    # -- Enable the HTTP redirect route on the internal gateway.
     httpRedirectEnabled: true
 
   # External gateway configuration.
@@ -20,7 +20,7 @@ properties:
     enabled: false
     # -- Override the GatewayClass name. Defaults to alb (EKS), gke-l7-global-external-managed (GKE).
     gatewayClassName: ""
-    # -- Enable the HTTP redirect route on the external gateway
+    # -- Enable the HTTP redirect route on the external gateway.
     httpRedirectEnabled: true
 
   # -- Additional namespaces to create. A SecretStore will also be created for each namespace.
