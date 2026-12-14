@@ -7,10 +7,6 @@ metadata:
 
 # Properties that can be customized to suit your system needs.
 properties:
-  # -- Email address to be associated with the ACME account. It will be used to contact you in
-  # case of issues with your account or certificates, including expiry notification emails
-  email: ""
-
   # -- The number of controller pods to run
   replicas: 1
 
@@ -25,3 +21,7 @@ properties:
   #     memory: 200Mi
   resources:
     {}
+
+  # -- Email address to be associated with the ACME account. It will be used to contact you in
+  # case of issues with your account or certificates, including expiry notification emails
+  email: ""
