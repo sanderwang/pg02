@@ -34,3 +34,19 @@ spec:
     name: "weave-gitops"
     valuesKey: passwordHash
     targetPath: adminUser.passwordHash
+  postRenderers:
+  - kustomize:
+      patches:
+      - target:
+          kind: Deployment
+          name: "weave-gitops"
+        patch: |
+        - op: add
+          path: /spec/template/spec/containers/0/livenessProbe/initialDelaySeconds
+          value: 10
+        - op: add
+          path: /spec/template/spec/containers/0/livenessProbe/timeoutSeconds
+          value: 3
+        - op: add
+          path: /spec/template/spec/containers/0/readinessProbe/timeoutSeconds
+          value: 3
