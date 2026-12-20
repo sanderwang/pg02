@@ -1,0 +1,36 @@
+# Reloader watches ConfigMaps and Secrets, and does a rolling restart of the workloads that use
+# them when they change.
+# Re: https://github.com/stakater/Reloader
+metadata:
+  name: reloader
+  version: "2.2.21"
+  namespace: kubenuts
+
+# Properties that can be customized to suit your system needs.
+properties:
+  # -- Only watch some of the namespaces, by label or by name. Empty means all namespaces.
+  #
+  # A string is label selectors, comma-separated, which a namespace has to match all of:
+  # namespaceSelector: "reloader=enabled,team in (a,b)"
+  #
+  # A list is the names of the namespaces:
+  # namespaceSelector:
+  #   - team-a
+  #   - team-b
+  namespaceSelector: ""
+
+  # -- The number of reloader pods to run. More than one turns on leader election, so that only
+  # one of them restarts the workloads.
+  replicas: 1
+
+  # -- Resources to provide to the reloader pod
+  #
+  # resources:
+  #   requests:
+  #     cpu: 10m
+  #     memory: 128Mi
+  #   limits:
+  #     cpu: 100m
+  #     memory: 512Mi
+  resources:
+    {}

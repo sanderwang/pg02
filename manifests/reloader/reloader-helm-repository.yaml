@@ -1,0 +1,9 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  namespace: "kubenuts"
+  name: "reloader"
+spec:
+  interval: 3h
+  url: https://stakater.github.io/stakater-charts

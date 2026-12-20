@@ -1,0 +1,7 @@
+---
+reloader:
+  deployment:
+    replicas: 1
+  enableHA: false
+  reloadStrategy: annotations
+  watchGlobally: true

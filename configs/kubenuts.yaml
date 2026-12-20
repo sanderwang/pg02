@@ -3,7 +3,6 @@ metadata:
   name: kubenuts
   version: 0.1.0
   namespace: kubenuts
-  required: true
 
 # Properties that can be customized to suit your system needs.
 properties:

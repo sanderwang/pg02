@@ -1,0 +1,28 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  namespace: "kubenuts"
+  name: "reloader"
+spec:
+  interval: 15m
+  timeout: 10m
+  releaseName: "reloader"
+  chart:
+    spec:
+      sourceRef:
+        kind: HelmRepository
+        namespace: "kubenuts"
+        name: "reloader"
+      chart: reloader
+      version: "2.2.21"
+  install:
+    remediation:
+      retries: 10
+  upgrade:
+    remediation:
+      retries: 10
+  valuesFrom:
+  - kind: ConfigMap
+    name: "reloader-helm-values"
+    valuesKey: values.yaml

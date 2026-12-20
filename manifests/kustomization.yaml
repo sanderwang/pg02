@@ -20,6 +20,7 @@ resources:
 - polaris
 - prometheus-crds
 - reflector
+- reloader
 - telemetry
 - victoria-logs
 - victoria-metrics
