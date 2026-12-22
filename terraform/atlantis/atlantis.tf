@@ -59,7 +59,6 @@ resource "aws_wafv2_ip_set" "atlantis-webhook-github-ipv4" {
   ip_address_version = "IPV4"
 
   addresses = [
-    # https://api.github.com/meta
     "9.234.106.48/28",
     "9.234.98.160/28",
     "9.234.98.176/28",
@@ -76,7 +75,6 @@ resource "aws_wafv2_ip_set" "atlantis-webhook-github-ipv6" {
   ip_address_version = "IPV6"
 
   addresses = [
-    # https://api.github.com/meta
     "2a0a:a440::/29",
     "2606:50c0::/32",
   ]

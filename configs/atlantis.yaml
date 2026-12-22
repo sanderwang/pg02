@@ -62,6 +62,16 @@ properties:
     # -- Enable Terragrunt
     enabled: false
 
+  # -- CIDRs that are allowed to call the webhook, in addition to the ranges built into this
+  # version for the Git provider. Add a CIDR here when the provider publishes a range that this
+  # version does not include yet. IPv4 and IPv6 can be mixed.
+  #
+  # extraWebhookCIDRs:
+  #   - 203.0.113.0/24
+  #   - 2001:db8::/32
+  extraWebhookCIDRs:
+    []
+
   # AWS-specific configuration.
   aws:
     # -- List of IAM role ARNs that Atlantis can assume to run terraform.
