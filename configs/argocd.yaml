@@ -34,8 +34,8 @@ properties:
     resources:
       {}
 
-  # Dex can be used to delegate authentication to external identity providers like GitHub, Google
-  # and others. Reference:
+  # Requires a license. Dex can be used to delegate authentication to external identity providers
+  # like GitHub, Google and others. Reference:
   # https://argo-cd.readthedocs.io/en/stable/operator-manual/user-management/#dex
   dex:
     # -- Enable Dex server
