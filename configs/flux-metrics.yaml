@@ -12,4 +12,4 @@ properties:
   # the list or comment it out.
   dashboards:
     - cluster-stats
-    - control-plan
+    - control-plane
