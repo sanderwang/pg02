@@ -29,7 +29,7 @@ properties:
       # -- Enable anonymous access (view dashboards only)
       enabled: true
 
-    # [GitHub OAuth2 configuration](
+    # Requires a license. [GitHub OAuth2 configuration](
     # https://grafana.com/docs/grafana/latest/setup-grafana/configure-access/configure-authentication/github
     # ).
     github:
@@ -37,7 +37,8 @@ properties:
       # from the external secret manager
       enabled: false
 
-      # -- Only required for GitHub Enterprise (e.g. github.your-org.com)
+      # -- Host name of a GitHub Enterprise server, without scheme (e.g. github.your-org.com).
+      # Leave empty for github.com.
       hostName: ""
 
       # -- GitHub organization whitelist (at least one required).
@@ -52,8 +53,16 @@ properties:
       # )
       roleAttributePath: "'Viewer'"
 
-  # -- Default dashboards to be provisioned by Grafana. To disable a dashboard, remove it from
-  # the list or comment it out. Details for each dashboard can be found at:
+  # -- The dashboards to be provisioned by Grafana. The available dashboards are:
+  #   - 1860-node-exporter-full
+  #   - 15757-kubernetes-views-global
+  #   - 15758-kubernetes-views-namespaces
+  #   - 15759-kubernetes-views-nodes
+  #   - 15760-kubernetes-views-pods
+  #   - 15761-kubernetes-system-api-server
+  #   - 24131-resource-efficiency
+  #
+  # To disable a dashboard, remove it from the list. Details for each dashboard can be found at:
   # https://grafana.com/grafana/dashboards/$id
   dashboards:
     - 1860-node-exporter-full
@@ -64,6 +73,10 @@ properties:
     - 15761-kubernetes-system-api-server
     - 24131-resource-efficiency
 
-  # -- Additional Grafana plugins to install
+  # -- Additional Grafana plugins to install, by plugin ID.
+  #
+  # plugins:
+  #   - grafana-clock-panel
+  #   - grafana-polystat-panel
   plugins:
     []

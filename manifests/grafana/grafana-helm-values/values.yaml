@@ -24,17 +24,6 @@ grafana.ini:
     disable_sanitize_html: false
   server:
     root_url: https://monitoring.pg02.narvar.qa
-ingress:
-  annotations:
-    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
-  enabled: false
-  hosts:
-  - monitoring.pg02.narvar.qa
-  ingressClassName: nginx-internal
-  tls:
-  - hosts:
-    - monitoring.pg02.narvar.qa
-    secretName: pg02-wildcard-cert
 persistence:
   enabled: true
   size: 4Gi

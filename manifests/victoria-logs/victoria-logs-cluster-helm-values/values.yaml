@@ -1,27 +1,21 @@
 ---
 vlinsert:
+  enabled: true
   fullnameOverride: "victoria-logs-vlinsert"
-  podDisruptionBudget:
-    enabled: true
-    maxUnavailable: 1
   replicaCount: 1
   service:
     clusterIP: None
     type: ClusterIP
 vlselect:
+  enabled: true
   fullnameOverride: "victoria-logs-vlselect"
-  podDisruptionBudget:
-    enabled: true
-    maxUnavailable: 1
   replicaCount: 1
   service:
     clusterIP: None
     type: ClusterIP
 vlstorage:
+  enabled: true
   fullnameOverride: "victoria-logs-vlstorage"
-  podDisruptionBudget:
-    enabled: true
-    maxUnavailable: 1
   replicaCount: 1
   retentionMaxDiskUsagePercent: 95
   retentionPeriod: 7d
@@ -40,9 +34,6 @@ vmauth:
         - src_paths: ["/insert/.*"]
           url_prefix: "http://victoria-logs-vlinsert:9481"
           discover_backend_ips: true
-  podDisruptionBudget:
-    enabled: true
-    maxUnavailable: 1
   replicaCount: 1
   route:
     enabled: true

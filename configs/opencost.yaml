@@ -52,8 +52,11 @@ properties:
 
   # Grafana configuration.
   grafana:
-    # -- Dashboards to be provisioned by Grafana. To disable a dashboard, remove it from the list
-    # or comment it out. Details for each dashboard can be found at:
+    # -- Dashboards to be provisioned by Grafana. The available dashboards are:
+    #   - 22208-opencost-overview
+    #   - 22252-opencost-namespace
+    #
+    # To disable a dashboard, remove it from the list. Details for each dashboard can be found at:
     # https://grafana.com/grafana/dashboards/$id
     dashboards:
       - 22208-opencost-overview

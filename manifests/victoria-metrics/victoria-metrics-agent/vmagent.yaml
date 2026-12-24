@@ -9,8 +9,8 @@ spec:
     cluster: eks-playground
   extraArgs:
     promscrape.dropOriginalLabels: "true"
-    promscrape.streamParse: "true"
     promscrape.maxScrapeSize: "64MB"
+    promscrape.streamParse: "true"
   minScrapeInterval: 15s
   podDisruptionBudget:
     maxUnavailable: 1

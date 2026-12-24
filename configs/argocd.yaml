@@ -9,7 +9,7 @@ metadata:
 properties:
   # ApplicationSet controller configuration.
   applicationSet:
-    # -- The number of ApplicationSet controller pods to run
+    # -- The number of ApplicationSet controller pods to run. More than one requires a license
     replicas: 1
 
     # -- Resources to provide to the ApplicationSet controller pod.
@@ -34,11 +34,11 @@ properties:
     resources:
       {}
 
-  # Requires a license. Dex can be used to delegate authentication to external identity providers
-  # like GitHub, Google and others. Reference:
+  # Requires a license. Single sign-on through external identity providers like GitHub, Google
+  # and others, powered by Dex. Reference:
   # https://argo-cd.readthedocs.io/en/stable/operator-manual/user-management/#dex
-  dex:
-    # -- Enable Dex server
+  sso:
+    # -- Enable single sign-on. This deploys the Dex server that handles the login flow.
     enabled: false
 
     # GitHub OAuth2 configuration. The GitHub OAuth App "Authorization callback URL" must be:
@@ -59,7 +59,7 @@ properties:
         []
 
     # Google (G-Suite) OAuth2 configuration. Use this option if you require Google Group membership
-    # in your RBAC configuration, otherwise you should use dex.oidc. A Google service account will
+    # in your RBAC configuration, otherwise you should use sso.oidc. A Google service account will
     # be required to connect to the Google Directory API and pull information
     # about your user's group membership. Reference: [OpenID Connect plus Google Groups using Dex](
     # https://argo-cd.readthedocs.io/en/stable/operator-manual/user-management/google/#openid-connect-plus-google-groups-using-dex
@@ -89,12 +89,12 @@ properties:
       # )
       enableGroups: false
 
-    # -- Resources to provide to the Dex server pod.
+    # -- Resources to provide to the single sign-on (Dex) server pod.
     # See applicationSet.resources for sub-fields
     resources:
       {}
 
-  # Notification configuration.
+  # Requires a license. Notification configuration.
   notifications:
     # -- Enable notifications controller
     enabled: false
@@ -137,10 +137,10 @@ properties:
 
   # Repo server configuration.
   repoServer:
-    # -- Specify the minimum number of repo server pods
+    # -- Specify the minimum number of repo server pods. More than one requires a license
     minReplicas: 1
-    # -- Specify the maximum number of repo server pods. Setting maxReplicas to be the same as
-    # minReplicas will disable autoscaling
+    # -- Specify the maximum number of repo server pods. More than one requires a license. Setting
+    # maxReplicas to be the same as minReplicas will disable autoscaling
     maxReplicas: 1
 
     # -- Resources to provide to the repo server pod.
@@ -150,6 +150,10 @@ properties:
 
   # Redis HA configuration.
   redisHA:
+    # -- Requires a license. Run Redis in high availability mode, with three Redis pods behind
+    # HAProxy instead of a single one
+    enabled: false
+
     haproxy:
       # -- Resources to provide to the HAProxy pods.
       # See applicationSet.resources for sub-fields
@@ -159,10 +163,10 @@ properties:
 
   # Server configuration.
   server:
-    # -- Specify the minimum number of server pods
+    # -- Specify the minimum number of server pods. More than one requires a license
     minReplicas: 1
-    # -- Specify the maximum number of server pods. Setting maxReplicas to be the same as
-    # minReplicas will disable autoscaling
+    # -- Specify the maximum number of server pods. More than one requires a license. Setting
+    # maxReplicas to be the same as minReplicas will disable autoscaling
     maxReplicas: 1
 
     # -- Resources to provide to the server pod.
@@ -183,7 +187,8 @@ properties:
   repoCreds:
     []
 
-  # -- Local users. User credentials are loaded from the external secret manager.
+  # -- Requires a license. Local users. User credentials are loaded from the external secret
+  # manager.
   #
   # users:
   #   alice: {}
@@ -191,7 +196,8 @@ properties:
   users:
     {}
 
-  # -- RBAC roles. Each role has a list of members. The members can be SSO groups or local users.
+  # -- Requires a license. RBAC roles. Each role has a list of members. The members can be local
+  # users, SSO users or SSO groups.
   #
   # roles:
   #   developers:
@@ -206,17 +212,26 @@ properties:
   roles:
     {}
 
-  # -- Each application group provides a logical grouping of user applications.
+  # -- Requires a license. An application group is a set of applications with shared guardrails in
+  # Argo CD. It creates a project that limits where and what they can deploy, a root application
+  # (root-<name>) that syncs them from the group's sources, and the permissions of its owners and
+  # viewers.
   #
   # appGroups:
   #   development:
   #     # Optional group description.
   #     description: Development team managed applications
   #
-  #     # Group owners. The owners must be the roles defined above. If empty, only admin users will
-  #     # have access to the grouped applications.
+  #     # Group owners. The owners must be the roles defined above. They can manage the grouped
+  #     # applications, read their logs and exec into their pods. If a group has neither owners
+  #     # nor viewers, only admin users will have access to the grouped applications.
   #     owners:
   #       - developers
+  #
+  #     # Group viewers. The viewers must be the roles defined above. They can see the grouped
+  #     # applications and their logs, but cannot change them.
+  #     viewers:
+  #       - testers
   #
   #     # Each source references the location of grouped application manifests.
   #     # At least one source must be specified.

@@ -8,7 +8,7 @@ spec:
   bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
   honorLabels: true
   honorTimestamps: false
-  interval: 30s
+  interval: 20s
   metricRelabelConfigs:
   - action: labeldrop
     regex: (uid)
@@ -28,7 +28,7 @@ spec:
   - replacement: kubelet
     targetLabel: job
   scheme: https
-  scrapeTimeout: 5s
+  scrapeTimeout: 20s
   selector: {}
   tlsConfig:
     caFile: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt

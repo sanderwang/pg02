@@ -60,10 +60,14 @@ resource "aws_secretsmanager_secret" "argocd-secrets" {
 }
 
 resource "aws_secretsmanager_secret_version" "argocd-secret" {
-  secret_id     = aws_secretsmanager_secret.argocd-secrets["argocd-secret"].id
+  secret_id = aws_secretsmanager_secret.argocd-secrets["argocd-secret"].id
   secret_string = jsonencode({
     admin-password-hash  = "CHANGE_ME"
     admin-password-mtime = "CHANGE_ME"
     server-secret-key    = "CHANGE_ME"
   })
+
+  lifecycle {
+    ignore_changes = [secret_string]
+  }
 }

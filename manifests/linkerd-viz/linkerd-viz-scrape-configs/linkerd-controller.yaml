@@ -6,7 +6,7 @@ metadata:
   name: linkerd-controller
 spec:
   jobName: linkerd-controller
-  scrapeInterval: 10s
+  scrapeInterval: 15s
   kubernetesSDConfigs:
   - namespaces:
       names:
@@ -15,8 +15,12 @@ spec:
     role: Pod
   relabelings:
   - action: keep
-    regex: admin
+    regex: .*admin$
     sourceLabels: 
+    - __meta_kubernetes_pod_container_port_name
+  - action: drop
+    regex: linkerd-admin
+    sourceLabels:
     - __meta_kubernetes_pod_container_port_name
   - action: replace
     sourceLabels:

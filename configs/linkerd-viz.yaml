@@ -1,5 +1,5 @@
 # Linkerd dashboards.
-# Re: https://linkerd.io/2.19/features/dashboard/
+# Re: https://linkerd.io/docs/features/dashboard/
 metadata:
   name: linkerd-viz
   version: "2.20.0"
@@ -85,6 +85,6 @@ properties:
     # -- URL of an external Prometheus instance. If empty, the KubeNutty-managed Victoria Metrics
     # instance is used. When using a different external Prometheus, it must be configured to scrape
     # Linkerd metrics. See [Bringing your own Prometheus](
-    # https://linkerd.io/2.19/tasks/external-prometheus/
+    # https://linkerd.io/docs/tasks/external-prometheus/
     # )
     externalUrl: ""

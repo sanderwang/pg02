@@ -9,7 +9,10 @@ metadata:
 properties:
   # vlinsert component configuration.
   vlinsert:
-    # -- The number of vlinsert pods to run
+    # -- Enable vlinsert component
+    enabled: true
+
+    # -- The number of vlinsert pods to run. More than one requires a license
     replicas: 1
 
     # -- Resources to provide to the vlinsert pod
@@ -18,7 +21,10 @@ properties:
 
   # vlselect component configuration.
   vlselect:
-    # -- The number of vlselect pods to run
+    # -- Enable vlselect component
+    enabled: true
+
+    # -- The number of vlselect pods to run. More than one requires a license
     replicas: 1
 
     # -- Resources to provide to the vlselect pod
@@ -27,7 +33,12 @@ properties:
 
   # vlstorage component configuration.
   vlstorage:
-    # -- The number of vlstorage pods to run
+    # -- Enable vlstorage component
+    enabled: true
+
+    # -- The number of vlstorage pods to run. More than one requires a license. Logs are spread
+    # across the pods, not copied, so this keeps ingestion available but does not protect the
+    # data
     replicas: 1
 
     # -- Resources to provide to the vlstorage pod
@@ -46,6 +57,9 @@ properties:
 
   # vmauth component configuration (routes log queries and inserts).
   vmauth:
+    # -- Enable vmauth component
+    enabled: true
+
     # -- The number of vmauth pods to run
     replicas: 1
 
@@ -57,6 +71,21 @@ properties:
   collector:
     # -- Enable the log collector
     enabled: true
+
+    # -- Requires a license. Destinations to send the collected logs to. When not specified, logs
+    # are sent to the vmauth of this component, which routes them to vlinsert. When specified, it
+    # replaces that default, so list the local destination as well to keep the logs in this
+    # cluster. The collector sends the logs to every destination in the list. See [the chart](
+    # https://docs.victoriametrics.com/helm/victoria-logs-collector/#chart-configuration
+    # ) for all the destination options.
+    #
+    # remoteWrite:
+    #   - url: http://victoria-logs-vmauth:8427
+    #   - url: https://logs.example.com:9428
+    #     headers:
+    #       AccountID: 0
+    remoteWrite:
+      []
 
     # -- Resources to provide to the collector pod
     resources:

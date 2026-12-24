@@ -8,8 +8,12 @@ metadata:
 
 # Properties that can be customized to suit your system needs.
 properties:
-  # -- Flux dashboards to be provisioned by Grafana. To disable a dashboard, remove it from
-  # the list or comment it out.
+  # -- Flux dashboards to be provisioned by Grafana. The available dashboards are:
+  #   - cluster-stats
+  #   - control-plane
+  #
+  # To disable a dashboard, remove it from the list. Source:
+  # https://github.com/fluxcd/flux2-monitoring-example/tree/main/monitoring/configs/dashboards
   dashboards:
     - cluster-stats
     - control-plane

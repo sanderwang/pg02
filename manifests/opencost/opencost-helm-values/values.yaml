@@ -56,17 +56,6 @@ opencost:
   retention1h: 169
   ui:
     enabled: true
-    ingress:
-      enabled: false
-      hosts:
-      - host: "cost.pg02.narvar.qa"
-        paths:
-        - /
-      ingressClassName: nginx-internal
-      tls:
-      - hosts:
-        - "cost.pg02.narvar.qa"
-        secretName: "pg02-wildcard-cert"
     httpRoute:
       enabled: true
       hostnames:

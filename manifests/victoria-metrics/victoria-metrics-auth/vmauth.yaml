@@ -7,7 +7,7 @@ metadata:
 spec:
   extraArgs:
     envflag.enable: "true"
-    envflag.prefix: VM_
+    envflag.prefix: "VM_"
   replicaCount: 1
   httpRoute:
     hostnames:

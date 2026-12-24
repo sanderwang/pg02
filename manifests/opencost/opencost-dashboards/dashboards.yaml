@@ -13,7 +13,7 @@ metadata:
     kubenuts/grafana: dashboard
     grafana_dashboard: "1"
 data:
-  22208-opencost-overview.rev8.json: |
+  22208-opencost-overview.rev9.json: |
     {
       "__inputs": [],
       "__requires": [],
@@ -282,7 +282,7 @@ data:
                 "type": "prometheus",
                 "uid": "$datasource"
               },
-              "expr": "sum(\n  node_gpu_hourly_cost{\n    cluster=\"$cluster\",\njob=\"$opencost_job\"\n\n  }\n) * 730\n",
+              "expr": "sum(\n  node_gpu_hourly_cost{\n    cluster=\"$cluster\",\njob=\"$opencost_job\"\n\n  }\n  *\n  node_gpu_count{\n    cluster=\"$cluster\",\njob=\"$opencost_job\"\n\n  }\n) * 730\n",
               "instant": false
             }
           ],
@@ -408,7 +408,7 @@ data:
                 "type": "prometheus",
                 "uid": "$datasource"
               },
-              "expr": "sum(\n  node_gpu_hourly_cost{\n    cluster=\"$cluster\",\njob=\"$opencost_job\"\n\n  }\n) * 730\n",
+              "expr": "sum(\n  node_gpu_hourly_cost{\n    cluster=\"$cluster\",\njob=\"$opencost_job\"\n\n  }\n  *\n  node_gpu_count{\n    cluster=\"$cluster\",\njob=\"$opencost_job\"\n\n  }\n) * 730\n",
               "instant": true,
               "legendFormat": "GPU"
             }

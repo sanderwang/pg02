@@ -44,15 +44,9 @@ dex:
 notifications:
   enabled: false
 redis:
-  enabled: false
-redis-ha:
   enabled: true
-  podDisruptionBudget:
-    maxUnavailable: 1
-  haproxy:
-    resources:
-      requests:
-        cpu: 50m
+redis-ha:
+  enabled: false
 repoServer:
   replicas: 1
   metrics:

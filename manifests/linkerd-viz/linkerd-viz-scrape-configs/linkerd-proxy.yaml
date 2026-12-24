@@ -6,10 +6,14 @@ metadata:
   name: linkerd-proxy
 spec:
   jobName: linkerd-proxy
-  scrapeInterval: 10s
+  scrapeInterval: 15s
   kubernetesSDConfigs:
   - role: Pod
   relabelings:
+  - action: keep
+    regex: (Pending|Running)
+    sourceLabels:
+    - __meta_kubernetes_pod_phase
   - action: keep
     regex: ^linkerd-proxy;linkerd-admin;linkerd$
     sourceLabels: 

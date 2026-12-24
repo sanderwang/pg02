@@ -20,9 +20,6 @@ vmselect:
   persistentVolume:
     enabled: true
     size: 4Gi
-  podDisruptionBudget:
-    enabled: true
-    maxUnavailable: 1
 vmstorage:
   enabled: true
   fullnameOverride: 'victoria-metrics-storage'
