@@ -30,5 +30,5 @@ properties:
   wildcardCertificate:
     # -- Namespaces that get a copy of the certificate's secret, in addition to the namespaces of
     # the Gateways of this stack, which always get one.
-    reflectToNamespaces:
+    extraNamespaces:
       []
