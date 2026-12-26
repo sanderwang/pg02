@@ -25,3 +25,10 @@ properties:
   # -- Email address to be associated with the ACME account. It will be used to contact you in
   # case of issues with your account or certificates, including expiry notification emails
   email: ""
+
+  # The wildcard certificate of the stack's root domain, used by the Gateways for HTTPS.
+  wildcardCertificate:
+    # -- Namespaces that get a copy of the certificate's secret, in addition to the namespaces of
+    # the Gateways of this stack, which always get one.
+    reflectToNamespaces:
+      []
