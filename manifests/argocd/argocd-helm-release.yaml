@@ -10,6 +10,8 @@ spec:
     name: "argocd-helm-values"
   - namespace: "argocd"
     name: "argocd-secrets"
+  - namespace: telemetry
+    name: prometheus-crds-helm-release
   interval: 10m
   prune: true
   sourceRef:

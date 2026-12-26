@@ -115,7 +115,7 @@ properties:
       #
       # Note subscriptions can also be configured on a per-application basis, using
       # notifications.argoproj.io/subscribe.<trigger>.<service>: <recipient> annotation. For more
-      # infromation: [Subscriptions](
+      # information: [Subscriptions](
       # https://argo-cd.readthedocs.io/en/stable/operator-manual/notifications/subscriptions/
       # )
       #
@@ -255,7 +255,9 @@ properties:
   #     sourceNamespaces:
   #       - dev1
   #
-  #     # A list of destinations available for deployment.
+  #     # A list of destinations available for deployment. At least one destination on the local
+  #     # cluster is required, and local namespaces cannot be wildcards. Manifests of the sources
+  #     # that do not set a namespace are deployed to the first local destination.
   #     destinations:
   #       -
   #         # The URL of the target cluster's Kubernetes API server.

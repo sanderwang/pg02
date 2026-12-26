@@ -8,6 +8,8 @@ spec:
   dependsOn:
   - namespace: "telemetry"
     name: "kube-state-metrics-helm-values"
+  - namespace: telemetry
+    name: prometheus-crds-helm-release
   interval: 10m
   prune: true
   sourceRef:

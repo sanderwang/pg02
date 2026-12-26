@@ -60,8 +60,24 @@ properties:
     # used.
     externalUrl: ""
 
-    # -- Dashboards to be provisioned by Grafana. To disable a dashboard, remove it from the list
-    # or comment it out. Details for each dashboard can be found at:
+    # -- Dashboards to be provisioned by Grafana. The available dashboards are:
+    #   - 15474-linkerd-top-line
+    #   - 15475-linkerd-deployment
+    #   - 15477-linkerd-pod
+    #   - 15478-linkerd-namespace
+    #   - 15480-linkerd-service
+    #   - 15481-linkerd-route
+    #   - 15482-linkerd-authority
+    #   - 15483-linkerd-cronjob
+    #   - 15484-linkerd-daemonset
+    #   - 15486-linkerd-health
+    #   - 15487-linkerd-job
+    #   - 15488-linkerd-multicluster
+    #   - 15491-linkerd-replicaset
+    #   - 15492-linkerd-replicationcontroller
+    #   - 15493-linkerd-statefulset
+    #
+    # To disable a dashboard, remove it from the list. Details for each dashboard can be found at:
     # https://grafana.com/grafana/dashboards/$id
     dashboards:
       - 15474-linkerd-top-line

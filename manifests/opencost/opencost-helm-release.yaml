@@ -8,6 +8,8 @@ spec:
   dependsOn:
   - namespace: "telemetry"
     name: "opencost-helm-values"
+  - namespace: telemetry
+    name: prometheus-crds-helm-release
   - namespace: "telemetry"
     name: "opencost-secrets"
   interval: 10m

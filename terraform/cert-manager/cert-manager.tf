@@ -43,11 +43,14 @@ data "aws_iam_policy_document" "cert-manager-access" {
   }
 
   statement {
-    effect  = "Allow"
-    actions = [
-      "route53:ChangeResourceRecordSets",
-      "route53:ListResourceRecordSets",
-    ]
+    effect    = "Allow"
+    actions   = ["route53:ListResourceRecordSets"]
+    resources = ["arn:aws:route53:::hostedzone/${data.aws_route53_zone.this.zone_id}"]
+  }
+
+  statement {
+    effect    = "Allow"
+    actions   = ["route53:ChangeResourceRecordSets"]
     resources = ["arn:aws:route53:::hostedzone/${data.aws_route53_zone.this.zone_id}"]
 
     condition {
