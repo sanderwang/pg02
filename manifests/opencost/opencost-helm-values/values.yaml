@@ -1,4 +1,6 @@
 ---
+annotations:
+  reloader.stakater.com/auto: "true"
 clusterName: cluster.local
 loglevel: warn
 opencost:
