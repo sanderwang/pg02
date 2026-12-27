@@ -21,29 +21,32 @@ properties:
   # commands with the credentials that Atlantis uses to apply Terraform.
   allowCustomWorkflows: false
 
-  # GitHub PAT authentication. Use this or githubApp, not both.
-  # The PAT itself is loaded from the secret manager.
-  # Reference: [GitHub user](
-  # https://www.runatlantis.io/docs/access-credentials.html#github-user
-  # )
+  # GitHub settings. Authenticate with the app or the user, not both.
   github:
-    # -- GitHub username of the bot account that owns the PAT
-    user: ""
     # -- GitHub Enterprise hostname (e.g. github.your-org.com). Leave empty for github.com.
     hostname: ""
 
-  # GitHub App authentication. Recommended over github PAT. Use this or github, not both.
-  # The GitHub App private key is loaded from the secret manager.
-  # Reference: [GitHub app](
-  # https://www.runatlantis.io/docs/access-credentials.html#github-app
-  # )
-  githubApp:
-    # -- GitHub App ID
-    appID: "5331643"
-    # -- GitHub App Installation ID
-    installationID: "171744217"
-    # -- GitHub App slug (short name of the app, e.g. my-atlantis)
-    appSlug: "sw-atlantis"
+    # GitHub PAT authentication.
+    # The PAT itself is loaded from the secret manager.
+    # Reference: [GitHub user](
+    # https://www.runatlantis.io/docs/access-credentials.html#github-user
+    # )
+    #
+    # -- GitHub username of the bot account that owns the PAT
+    user: ""
+
+    # GitHub App authentication. Recommended over the PAT.
+    # The GitHub App private key is loaded from the secret manager.
+    # Reference: [GitHub app](
+    # https://www.runatlantis.io/docs/access-credentials.html#github-app
+    # )
+    app:
+      # -- GitHub App ID
+      id: "5331643"
+      # -- GitHub App Installation ID
+      installationID: "171744217"
+      # -- GitHub App slug (short name of the app, e.g. my-atlantis)
+      slug: "sw-atlantis"
 
   # -- Resources to provide to the Atlantis pod
   #
