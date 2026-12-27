@@ -129,7 +129,10 @@ resource "aws_wafv2_web_acl" "atlantis-webhook" {
   }
 }
 
-data "aws_lb" "atlantis-webhook" {
+# The AWS Load Balancer Controller creates this load balancer after Argo CD has synced the webhook
+# Gateway. Until then the list is empty, and the association is created by the first apply after
+# that.
+data "aws_lbs" "atlantis-webhook" {
   tags = {
     "kubenuts/stack"     = "pg02"
     "kubenuts/namespace" = "kubenuts"
@@ -138,6 +141,8 @@ data "aws_lb" "atlantis-webhook" {
 }
 
 resource "aws_wafv2_web_acl_association" "atlantis-webhook" {
-  resource_arn = data.aws_lb.atlantis-webhook.arn
+  count = length(data.aws_lbs.atlantis-webhook.arns) > 0 ? 1 : 0
+
+  resource_arn = one(data.aws_lbs.atlantis-webhook.arns)
   web_acl_arn  = aws_wafv2_web_acl.atlantis-webhook.arn
 }

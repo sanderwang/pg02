@@ -1,5 +1,5 @@
 ---
-apiVersion: gateway.k8s.aws/v1beta1
+apiVersion: gateway.k8s.aws/v1
 kind: LoadBalancerConfiguration
 metadata:
   namespace: "kubenuts"
