@@ -7,14 +7,19 @@ metadata:
 
 # Properties that can be customized to suit your system needs.
 properties:
-  # -- List of repositories Atlantis is allowed to operate on.
-  # Defaults to '*' (all repos). Restrict this in production to limit blast radius.
+  # -- List of repositories Atlantis is allowed to operate on. Defaults to the terraform repository
+  # of this stack, or '*' (all repositories) if none is configured. Add the other repositories
+  # Atlantis operates on.
   #
   # repoAllowlist:
   #   - github.com/myorg/*
   #   - github.com/myorg/myrepo
   repoAllowlist:
     - '*'
+
+  # -- Allow repositories to define their own workflows in atlantis.yaml. A custom workflow runs
+  # commands with the credentials that Atlantis uses to apply Terraform.
+  allowCustomWorkflows: false
 
   # GitHub PAT authentication. Use this or githubApp, not both.
   # The PAT itself is loaded from the secret manager.

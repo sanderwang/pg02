@@ -28,7 +28,7 @@ repoConfig: |
     delete_source_branch_on_merge: true
     repo_config_file: atlantis.yaml
     workflow: default
-    allow_custom_workflows: true
+    allow_custom_workflows: false
     allowed_overrides: [workflow]
   workflows:
     default:
