@@ -23,7 +23,8 @@ properties:
 
   # GitHub settings. Authenticate with the app or the user, not both.
   github:
-    # -- GitHub Enterprise hostname (e.g. github.your-org.com). Leave empty for github.com.
+    # -- GitHub Enterprise Server hostname (e.g. github.your-org.com). Leave empty for github.com.
+    # When set, the webhook only accepts the addresses in extraWebhookCIDRs.
     hostname: ""
 
     # GitHub PAT authentication.
@@ -70,9 +71,9 @@ properties:
     # -- Enable Terragrunt
     enabled: false
 
-  # -- CIDRs that are allowed to call the webhook, in addition to the ranges built into this
-  # version for the Git provider. Add a CIDR here when the provider publishes a range that this
-  # version does not include yet. IPv4 and IPv6 can be mixed.
+  # -- CIDRs that are allowed to call the webhook. With github.com they are added to the ranges of
+  # GitHub. With a GitHub Enterprise Server hostname they are the only ranges allowed, so list the
+  # addresses of your server, or its webhooks are blocked. IPv4 and IPv6 can be mixed.
   #
   # extraWebhookCIDRs:
   #   - 203.0.113.0/24

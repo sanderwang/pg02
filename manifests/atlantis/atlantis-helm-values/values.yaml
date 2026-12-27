@@ -49,6 +49,7 @@ service:
   type: ClusterIP
 serviceAccount:
   create: true
+  name: "atlantis"
   annotations:
     eks.amazonaws.com/role-arn: "arn:aws:iam::472882997329:role/kubenuts/pg02/pg02-atlantis"
 terminationGracePeriodSeconds: 120
