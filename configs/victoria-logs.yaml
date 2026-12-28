@@ -93,15 +93,3 @@ properties:
     # -- Resources to provide to the collector pod
     resources:
       {}
-
-  # Grafana configuration.
-  grafana:
-    # -- Dashboards to be provisioned by Grafana. The available dashboards are:
-    #   - 23274-cluster
-    #   - 24513-vlagent
-    #   - 25747-kubernetes-explorer
-    #
-    # To disable a dashboard, remove it from the list. Details for each dashboard can be found at:
-    # https://grafana.com/grafana/dashboards/$id
-    dashboards:
-      []
