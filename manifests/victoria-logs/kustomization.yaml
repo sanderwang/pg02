@@ -6,6 +6,7 @@ resources:
 - victoria-logs-cluster-helm-values.yaml
 - victoria-logs-collector-helm-release.yaml
 - victoria-logs-collector-helm-values.yaml
+- victoria-logs-dashboards.yaml
 - victoria-logs-grafana-datasource.yaml
 - victoria-logs-helm-repository.yaml
 - victoria-logs-namespace.yaml
