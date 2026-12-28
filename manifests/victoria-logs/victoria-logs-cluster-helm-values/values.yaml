@@ -2,6 +2,9 @@
 vlinsert:
   enabled: true
   fullnameOverride: "victoria-logs-vlinsert"
+  vmServiceScrape:
+    enabled: true
+    useServiceMonitor: true
   replicaCount: 1
   service:
     clusterIP: None
@@ -9,6 +12,9 @@ vlinsert:
 vlselect:
   enabled: true
   fullnameOverride: "victoria-logs-vlselect"
+  vmServiceScrape:
+    enabled: true
+    useServiceMonitor: true
   replicaCount: 1
   service:
     clusterIP: None
@@ -16,6 +22,9 @@ vlselect:
 vlstorage:
   enabled: true
   fullnameOverride: "victoria-logs-vlstorage"
+  vmServiceScrape:
+    enabled: true
+    useServiceMonitor: true
   replicaCount: 1
   retentionMaxDiskUsagePercent: 95
   retentionPeriod: 7d
@@ -25,6 +34,9 @@ vlstorage:
 vmauth:
   enabled: true
   fullnameOverride: "victoria-logs-vmauth"
+  vmServiceScrape:
+    enabled: true
+    useServiceMonitor: true
   config:
     unauthorized_user:
       url_map:

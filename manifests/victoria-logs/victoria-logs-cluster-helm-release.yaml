@@ -8,6 +8,8 @@ spec:
   dependsOn:
   - namespace: "victoria-logs"
     name: "victoria-logs-cluster-helm-values"
+  - namespace: telemetry
+    name: prometheus-crds-helm-release
   interval: 10m
   prune: true
   sourceRef:

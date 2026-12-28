@@ -15,9 +15,61 @@ metadata:
 data:
   25747-kubernetes-explorer.rev1.json: |
     {
-      "__inputs": [],
+      "__inputs": [
+        {
+          "name": "DS_VICTORIALOGS",
+          "label": "VictoriaLogs",
+          "description": "",
+          "type": "datasource",
+          "pluginId": "victoriametrics-logs-datasource",
+          "pluginName": "VictoriaLogs"
+        }
+      ],
       "__elements": {},
-      "__requires": [],
+      "__requires": [
+        {
+          "type": "grafana",
+          "id": "grafana",
+          "name": "Grafana",
+          "version": "12.4.3"
+        },
+        {
+          "type": "panel",
+          "id": "logs",
+          "name": "Logs",
+          "version": ""
+        },
+        {
+          "type": "panel",
+          "id": "stat",
+          "name": "Stat",
+          "version": ""
+        },
+        {
+          "type": "panel",
+          "id": "table",
+          "name": "Table",
+          "version": ""
+        },
+        {
+          "type": "panel",
+          "id": "text",
+          "name": "Text",
+          "version": ""
+        },
+        {
+          "type": "panel",
+          "id": "timeseries",
+          "name": "Time series",
+          "version": ""
+        },
+        {
+          "type": "datasource",
+          "id": "victoriametrics-logs-datasource",
+          "name": "VictoriaLogs",
+          "version": "0.26.3"
+        }
+      ],
       "annotations": {
         "list": [
           {
@@ -1145,7 +1197,7 @@ data:
             "allowCustomValue": false,
             "current": {
               "text": "",
-              "value": "",
+              "value": "${DS_VICTORIALOGS}",
               "selected": true
             },
             "label": "DS",

@@ -1,4 +1,6 @@
 ---
 fullnameOverride: "victoria-logs-collector"
+podMonitor:
+  enabled: true
 remoteWrite:
   - url: http://victoria-logs-vmauth:8427
