@@ -15,7 +15,7 @@ spec:
         namespace: "victoria-logs"
         name: "victoria-logs"
       chart: victoria-logs-collector
-      version: "0.3.7"
+      version: "0.3.11"
   install:
     remediation:
       retries: 10
