@@ -8,9 +8,6 @@ metadata:
 
 # Properties that can be customized to suit your system needs.
 properties:
-  # -- The number of reflector pods to run
-  replicas: 1
-
   # -- Resources to provide to the reflector pod
   #
   # resources:

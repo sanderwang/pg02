@@ -4,6 +4,7 @@ dashboard:
   replicas: 1
 defaultLogFormat: json
 defaultLogLevel: warn
+enablePodDisruptionBudget: true
 grafana:
   externalUrl: https://monitoring.pg02.narvar.qa
   url: ''

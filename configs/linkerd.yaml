@@ -20,7 +20,9 @@ properties:
     # Default to false to run open source Linkerd (no license required)
     enabled: false
 
-  # -- The number of replicas for each control plane pod
+  # -- The number of replicas for each control plane pod. On a cloud platform, each replica needs
+  # its own node. With 1 replica, new pods cannot be created while the proxy injector is down,
+  # e.g. during a node drain
   controllerReplicas: 1
 
   proxy:

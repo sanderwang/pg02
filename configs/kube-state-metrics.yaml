@@ -23,8 +23,48 @@ properties:
   resources:
     {}
 
-  # -- Available collectors for kube-state-metrics. To disable a collector, remove it from the
-  # list or comment it out
+  # -- The collectors of kube-state-metrics. The available collectors are:
+  #   - certificatesigningrequests
+  #   - clusterrolebindings
+  #   - clusterroles
+  #   - configmaps
+  #   - cronjobs
+  #   - daemonsets
+  #   - deployments
+  #   - endpointslices
+  #   - horizontalpodautoscalers
+  #   - ingressclasses
+  #   - ingresses
+  #   - jobs
+  #   - leases
+  #   - limitranges
+  #   - mutatingadmissionpolicies
+  #   - mutatingadmissionpolicybindings
+  #   - mutatingwebhookconfigurations
+  #   - namespaces
+  #   - networkpolicies
+  #   - nodes
+  #   - persistentvolumeclaims
+  #   - persistentvolumes
+  #   - poddisruptionbudgets
+  #   - pods
+  #   - replicasets
+  #   - replicationcontrollers
+  #   - resourcequotas
+  #   - rolebindings
+  #   - roles
+  #   - secrets
+  #   - serviceaccounts
+  #   - services
+  #   - statefulsets
+  #   - storageclasses
+  #   - validatingadmissionpolicies
+  #   - validatingadmissionpolicybindings
+  #   - validatingwebhookconfigurations
+  #   - volumeattachments
+  #
+  # To disable a collector, remove it from the list. `secrets` is not enabled by default, as it
+  # allows kube-state-metrics to read every Secret in the cluster.
   collectors:
     - certificatesigningrequests
     - configmaps
@@ -54,10 +94,6 @@ properties:
     - storageclasses
     - validatingwebhookconfigurations
     - volumeattachments
-    # - ingressclasses
-    # - clusterrolebindings
-    # - clusterroles
-    # - roles
 
   # -- Extra [command line arguments](
   # https://github.com/kubernetes/kube-state-metrics/blob/main/docs/developer/cli-arguments.md

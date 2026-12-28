@@ -55,7 +55,10 @@ properties:
     # default
     storageClass: ""
 
-  # vmauth component configuration (routes log queries and inserts).
+  # vmauth component configuration. It routes requests to vlinsert and vlselect without
+  # authenticating them, so anyone who can reach it can read and write logs, including anything
+  # sensitive that applications have logged. Restrict access with the internal gateway and
+  # network policies.
   vmauth:
     # -- Enable vmauth component
     enabled: true

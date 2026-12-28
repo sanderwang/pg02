@@ -1,13 +1,13 @@
 ---
 clusterDomain: cluster.local
 controllerReplicas: 1
-enablePodAntiAffinity: true
+enablePodAntiAffinity: false
 enablePodDisruptionBudget: true
 highAvailability: false
 webhookFailurePolicy: Fail
 deploymentStrategy:
   rollingUpdate:
-    maxUnavailable: 1
+    maxUnavailable: 0
     maxSurge: 25%
 identity:
   issuer:
