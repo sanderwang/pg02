@@ -29,7 +29,7 @@ persistence:
   size: 4Gi
   type: StatefulSet
 plugins:
-  []
+  - victoriametrics-logs-datasource
 replicas: 1
 route:
   main:
