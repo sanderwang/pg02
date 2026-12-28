@@ -72,5 +72,6 @@ properties:
   aws:
     # Spot Instance Data Feed.
     spotDataFeed:
-      # -- Enable AWS Spot Instance Data Feed for accurate spot pricing
+      # -- Enable AWS Spot Instance Data Feed for accurate spot pricing. An AWS account can have
+      # only one data feed, so disable it on every other stack in the same account
       enabled: true
