@@ -1,6 +1,7 @@
 ---
 atlantisUrl: "https://atlantis.pg02.narvar.qa"
 defaultTFDistribution: "terraform"
+defaultTFVersion: "1.17.3"
 enableDiffMarkdownFormat: true
 environment:
   ATLANTIS_GH_APP_ID: "5331643"

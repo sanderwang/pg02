@@ -3,7 +3,7 @@
 # Re: https://github.com/emberstack/kubernetes-reflector
 metadata:
   name: reflector
-  version: "10.0.65"
+  version: "10.0.81"
   namespace: kubenuts
 
 # Properties that can be customized to suit your system needs.

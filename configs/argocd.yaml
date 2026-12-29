@@ -2,7 +2,7 @@
 # Re: https://argo-cd.readthedocs.io/en/stable/
 metadata:
   name: argocd
-  version: "10.6.4"
+  version: "10.20.14"
   namespace: argocd
 
 # Properties that can be customized to suit your system needs.

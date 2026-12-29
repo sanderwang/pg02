@@ -15,7 +15,7 @@ spec:
         namespace: "victoria-metrics"
         name: "victoria-metrics"
       chart: victoria-metrics-operator
-      version: "0.67.3"
+      version: "0.69.0"
   install:
     remediation:
       retries: 10

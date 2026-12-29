@@ -16,6 +16,7 @@ spec:
   - "tap.linkerd-viz.svc"
   privateKey:
     algorithm: ECDSA
+    size: 256
   isCA: false
   usages:
   - server auth

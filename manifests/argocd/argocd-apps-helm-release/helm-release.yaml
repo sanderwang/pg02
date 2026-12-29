@@ -15,7 +15,7 @@ spec:
         namespace: "argocd"
         name: "argocd"
       chart: argocd-apps
-      version: "2.0.5"
+      version: "2.0.10"
   install:
     remediation:
       retries: 10

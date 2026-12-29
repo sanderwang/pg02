@@ -16,6 +16,7 @@ spec:
   - "linkerd-proxy-injector.linkerd.svc"
   privateKey:
     algorithm: ECDSA
+    size: 256
   isCA: false
   usages:
   - server auth

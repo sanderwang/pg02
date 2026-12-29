@@ -15,7 +15,7 @@ spec:
         namespace: "kubenuts"
         name: "external-dns"
       chart: external-dns
-      version: "1.21.1"
+      version: "1.24.0"
   install:
     remediation:
       retries: 10

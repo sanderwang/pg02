@@ -3,7 +3,7 @@
 # Re: https://github.com/opencost/opencost
 metadata:
   name: opencost
-  version: "2.5.30"
+  version: "2.5.37"
   namespace: telemetry
 
 # Properties that can be customized to suit your system needs.

@@ -2,7 +2,7 @@
 # Re: https://grafana.com/oss/
 metadata:
   name: grafana
-  version: "14.2.0"
+  version: "15.7.1"
   namespace: telemetry
 
 # Properties that can be customized to suit your system needs.

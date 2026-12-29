@@ -2,7 +2,7 @@
 # Re: https://cert-manager.io/
 metadata:
   name: cert-manager
-  version: "1.21.1"
+  version: "1.22.0"
   namespace: cert-manager
 
 # Properties that can be customized to suit your system needs.

@@ -15,7 +15,7 @@ spec:
         namespace: "argocd"
         name: "argocd"
       chart: argo-cd
-      version: "10.6.4"
+      version: "10.20.14"
   install:
     remediation:
       retries: 10

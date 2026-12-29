@@ -15,7 +15,7 @@ spec:
         namespace: "telemetry"
         name: "grafana"
       chart: grafana
-      version: "14.2.0"
+      version: "15.7.1"
   install:
     remediation:
       retries: 10

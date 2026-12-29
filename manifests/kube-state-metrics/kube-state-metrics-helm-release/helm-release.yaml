@@ -15,7 +15,7 @@ spec:
         namespace: "telemetry"
         name: "kube-state-metrics"
       chart: kube-state-metrics
-      version: "8.4.1"
+      version: "9.2.0"
   install:
     remediation:
       retries: 10

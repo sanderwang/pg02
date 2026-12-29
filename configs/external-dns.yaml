@@ -2,7 +2,7 @@
 # Re: https://kubernetes-sigs.github.io/external-dns/latest/
 metadata:
   name: external-dns
-  version: "1.21.1"
+  version: "1.24.0"
   namespace: kubenuts
 
 # Properties that can be customized to suit your system needs.

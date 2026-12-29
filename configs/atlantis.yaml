@@ -2,7 +2,7 @@
 # Re: https://www.runatlantis.io
 metadata:
   name: atlantis
-  version: "6.16.0"
+  version: "7.10.0"
   namespace: kubenuts
 
 # Properties that can be customized to suit your system needs.
@@ -65,6 +65,10 @@ properties:
 
   # -- Terraform distribution to use for plans and applies. Accepts 'terraform' or 'opentofu'
   tfDistribution: "terraform"
+
+  # -- Version of the distribution, which Atlantis downloads when it starts. Empty uses 1.17.3 of
+  # terraform, or 1.13.14 of opentofu.
+  tfVersion: ""
 
   # Terragrunt configuration.
   terragrunt:

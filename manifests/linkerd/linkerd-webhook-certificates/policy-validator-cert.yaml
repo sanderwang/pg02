@@ -16,6 +16,7 @@ spec:
   - "linkerd-policy-validator.linkerd.svc"
   privateKey:
     algorithm: ECDSA
+    size: 256
     encoding: PKCS8
   isCA: false
   usages:

@@ -11,7 +11,6 @@ logLevel: warning
 managedRecordTypes:
 - A
 - CNAME
-policy: sync
 serviceAccount:
   create: true
   name: "external-dns"
@@ -22,3 +21,4 @@ sources:
 - ingress
 - service
 txtOwnerId: "kubenuts@pg02"
+policy: sync

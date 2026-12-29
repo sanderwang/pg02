@@ -15,7 +15,7 @@ spec:
         namespace: "victoria-metrics"
         name: "victoria-metrics"
       chart: victoria-metrics-operator-crds
-      version: "0.14.0"
+      version: "0.16.0"
   install:
     remediation:
       retries: 10

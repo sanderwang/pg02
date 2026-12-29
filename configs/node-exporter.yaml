@@ -3,7 +3,7 @@
 # Re: https://github.com/prometheus/node_exporter
 metadata:
   name: node-exporter
-  version: "4.56.3"
+  version: "6.0.1"
   namespace: telemetry
 
 # Properties that can be customized to suit your system needs.

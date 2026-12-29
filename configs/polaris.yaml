@@ -2,7 +2,7 @@
 # Re: https://github.com/FairwindsOps/polaris
 metadata:
   name: polaris
-  version: "6.0.0"
+  version: "6.0.2"
   namespace: polaris
 
 # Properties that can be customized to suit your system needs.

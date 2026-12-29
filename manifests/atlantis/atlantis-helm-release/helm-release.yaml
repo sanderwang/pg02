@@ -15,7 +15,7 @@ spec:
         namespace: "kubenuts"
         name: "atlantis"
       chart: atlantis
-      version: "6.16.0"
+      version: "7.10.0"
   install:
     remediation:
       retries: 10
