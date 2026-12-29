@@ -19,6 +19,9 @@ properties:
 
   # -- Allow repositories to define their own workflows in atlantis.yaml. A custom workflow runs
   # commands with the credentials that Atlantis uses to apply Terraform.
+  #
+  # A run step must call terraform${ATLANTIS_TERRAFORM_VERSION}, or
+  # tofu${ATLANTIS_TERRAFORM_VERSION}: there is no terraform or tofu without a version.
   allowCustomWorkflows: false
 
   # GitHub settings. Authenticate with the app or the user, not both.
@@ -72,7 +75,14 @@ properties:
 
   # Terragrunt configuration.
   terragrunt:
-    # -- Enable Terragrunt
+    # -- Enable Terragrunt. A repository uses it in atlantis.yaml, where when_modified must include
+    # *.hcl, or a change to terragrunt.hcl does not trigger a plan:
+    #   version: 3
+    #   projects:
+    #   - dir: live/app
+    #     workflow: terragrunt
+    #     autoplan:
+    #       when_modified: ["*.hcl", "*.tf*"]
     enabled: false
 
   # -- CIDRs that are allowed to call the webhook. With github.com they are added to the ranges of
