@@ -5,7 +5,7 @@ metadata:
   namespace: "telemetry"
   name: "node-exporter"
 spec:
-  interval: 30m
+  interval: 15m
   timeout: 15m
   releaseName: "node-exporter"
   chart:

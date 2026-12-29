@@ -4,6 +4,8 @@ kind: Kustomization
 namespace: "argocd"
 generatorOptions:
   disableNameSuffixHash: true
+  labels:
+    reconcile.fluxcd.io/watch: Enabled
 configMapGenerator:
 - name: "argocd-helm-values"
   files:

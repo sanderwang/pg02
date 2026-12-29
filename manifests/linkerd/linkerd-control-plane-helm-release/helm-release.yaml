@@ -8,7 +8,7 @@ spec:
   dependsOn:
   - namespace: "linkerd"
     name: "linkerd-crds"
-  interval: 30m
+  interval: 15m
   timeout: 15m
   releaseName: "linkerd-control-plane"
   chart:

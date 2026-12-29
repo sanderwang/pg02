@@ -5,7 +5,7 @@ metadata:
   namespace: "victoria-logs"
   name: "victoria-logs-cluster"
 spec:
-  interval: 30m
+  interval: 15m
   timeout: 15m
   releaseName: "victoria-logs-cluster"
   chart:

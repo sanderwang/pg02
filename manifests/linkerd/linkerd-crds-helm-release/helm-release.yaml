@@ -5,7 +5,7 @@ metadata:
   namespace: "linkerd"
   name: "linkerd-crds"
 spec:
-  interval: 30m
+  interval: 15m
   timeout: 10m
   releaseName: "linkerd-crds"
   chart:

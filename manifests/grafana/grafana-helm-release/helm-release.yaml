@@ -5,7 +5,7 @@ metadata:
   namespace: "telemetry"
   name: "grafana"
 spec:
-  interval: 30m
+  interval: 15m
   timeout: 15m
   releaseName: "grafana"
   chart:

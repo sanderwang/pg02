@@ -4,6 +4,8 @@ kind: Kustomization
 namespace: "polaris"
 generatorOptions:
   disableNameSuffixHash: true
+  labels:
+    reconcile.fluxcd.io/watch: Enabled
 configMapGenerator:
 - name: "polaris-helm-values"
   files:

@@ -5,7 +5,7 @@ metadata:
   namespace: "victoria-metrics"
   name: "victoria-metrics-operator"
 spec:
-  interval: 30m
+  interval: 15m
   timeout: 15m
   releaseName: "victoria-metrics-operator"
   chart:

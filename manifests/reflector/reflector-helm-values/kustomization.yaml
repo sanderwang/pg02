@@ -4,6 +4,8 @@ kind: Kustomization
 namespace: "kubenuts"
 generatorOptions:
   disableNameSuffixHash: true
+  labels:
+    reconcile.fluxcd.io/watch: Enabled
 configMapGenerator:
 - name: "reflector-helm-values"
   files:

@@ -3,7 +3,7 @@
 # Re: https://github.com/kubernetes/kube-state-metrics
 metadata:
   name: kube-state-metrics
-  version: 8.4.1
+  version: "8.4.1"
   namespace: telemetry
 
 # Properties that can be customized to suit your system needs.

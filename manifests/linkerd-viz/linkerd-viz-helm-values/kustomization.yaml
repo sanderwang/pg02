@@ -4,6 +4,8 @@ kind: Kustomization
 namespace: "linkerd-viz"
 generatorOptions:
   disableNameSuffixHash: true
+  labels:
+    reconcile.fluxcd.io/watch: Enabled
 configMapGenerator:
 - name: "linkerd-viz-helm-values"
   files:

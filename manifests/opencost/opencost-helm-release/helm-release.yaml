@@ -5,7 +5,7 @@ metadata:
   namespace: "telemetry"
   name: "opencost"
 spec:
-  interval: 30m
+  interval: 15m
   timeout: 10m
   releaseName: "opencost"
   chart:

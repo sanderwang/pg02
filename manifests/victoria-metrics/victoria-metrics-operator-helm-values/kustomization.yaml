@@ -4,6 +4,8 @@ kind: Kustomization
 namespace: "victoria-metrics"
 generatorOptions:
   disableNameSuffixHash: true
+  labels:
+    reconcile.fluxcd.io/watch: Enabled
 configMapGenerator:
 - name: "victoria-metrics-operator-helm-values"
   files:

@@ -4,6 +4,8 @@ kind: Kustomization
 namespace: "linkerd"
 generatorOptions:
   disableNameSuffixHash: true
+  labels:
+    reconcile.fluxcd.io/watch: Enabled
 configMapGenerator:
 - name: "linkerd-control-plane-helm-values"
   files:

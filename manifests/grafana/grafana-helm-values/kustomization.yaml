@@ -4,6 +4,8 @@ kind: Kustomization
 namespace: "telemetry"
 generatorOptions:
   disableNameSuffixHash: true
+  labels:
+    reconcile.fluxcd.io/watch: Enabled
 configMapGenerator:
 - name: "grafana-helm-values"
   files:

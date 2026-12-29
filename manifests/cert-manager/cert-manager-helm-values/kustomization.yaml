@@ -4,6 +4,8 @@ kind: Kustomization
 namespace: "cert-manager"
 generatorOptions:
   disableNameSuffixHash: true
+  labels:
+    reconcile.fluxcd.io/watch: Enabled
 configMapGenerator:
 - name: "cert-manager-helm-values"
   files:

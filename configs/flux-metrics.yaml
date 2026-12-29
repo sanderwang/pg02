@@ -3,7 +3,7 @@
 # Re: https://fluxcd.io/flux/monitoring/metrics/
 metadata:
   name: flux-metrics
-  version: 1.0.0
+  version: "1.0.0"
   namespace: flux-system
 
 # Properties that can be customized to suit your system needs.
