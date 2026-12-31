@@ -1,0 +1,50 @@
+# Flux system configuration. All changes are applied as strategic merge patches on top of
+# flux-managed resources.
+metadata:
+  namespace: flux-system
+  name: flux-system
+  version: "2.10.2"
+
+# Properties that can be customized to suit your system needs.
+properties:
+  # The helm-controller pods.
+  helmController:
+    # -- The number of pods. Only the leader works, the others are standbys for it.
+    replicas: 1
+
+    # -- Resources of each pod. A value that is not set keeps the one that flux ships with.
+    #
+    # resources:
+    #   requests:
+    #     cpu: 50m
+    #     memory: 64Mi
+    #   limits:
+    #     cpu: 1000m
+    #     memory: 1Gi
+    resources:
+      {}
+
+  # The kustomize-controller pods.
+  kustomizeController:
+    # -- The number of pods. Only the leader works, the others are standbys for it.
+    replicas: 1
+
+    # -- Resources of each pod. A value that is not set keeps the one that flux ships with.
+    resources:
+      {}
+
+  # The notification-controller pods.
+  notificationController:
+    # -- The number of pods. Only the leader works, the others are standbys for it.
+    replicas: 1
+
+    # -- Resources of each pod. A value that is not set keeps the one that flux ships with.
+    resources:
+      {}
+
+  # The source-controller pod. It has no replicas setting: a second pod never becomes ready,
+  # which stalls the rollout.
+  sourceController:
+    # -- Resources of the pod. A value that is not set keeps the one that flux ships with.
+    resources:
+      {}
